@@ -27,7 +27,7 @@ class Client extends \Predis\Client implements ClientInterface
     /**
      * {@inheritdoc}
      */
-    public function push(string $key, ...$values): int
+    public function append(string $key, ...$values): int
     {
         return $this->call('rpush', array_merge([$key], $values));
     }

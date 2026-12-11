@@ -18,11 +18,6 @@ jobs:
       fail-fast: false
       matrix:
         symfony-versions:
-          - '4.4.*'
-          - '5.0.*'
-          - '5.1.*'
-          - '5.2.*'
-          - '5.3.*'
           - '5.4.*'
 
         php:
@@ -32,19 +27,19 @@ jobs:
           - '8.0'
 
         include:
-          - php: '8.0'
-            symfony-versions: '^6.0'
           - php: '8.1'
-            symfony-versions: '^6.0'
+            symfony-versions: '^6.4'
           - php: '8.2'
             symfony-versions: '^7.0'
+          - php: '8.4'
+            symfony-versions: '^8.0'
 
     name: PHP ${{ matrix.php }} Symfony ${{ matrix.symfony-versions }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
-      - uses: actions/cache@v2
+      - uses: actions/cache@v4
         with:
           path: ~/.composer/cache/files
           key: ${{ matrix.php }}-${{ matrix.symfony-versions }}
@@ -61,10 +56,10 @@ jobs:
 
       - name: Set composer cache directory
         id: composer-cache
-        run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache composer
-        uses: actions/cache@v2.1.2
+        uses: actions/cache@v4
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-${{ matrix.php }}-${{ matrix.symfony-versions }}-composer-${{ hashFiles('composer.json') }}

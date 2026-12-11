@@ -5,7 +5,7 @@ namespace SymfonyBundles\RedisBundle\Tests\DependencyInjection;
 use SymfonyBundles\RedisBundle\Tests\TestCase;
 use SymfonyBundles\RedisBundle\Redis\ClientInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\HttpKernel\DependencyInjection\Extension;
+use Symfony\Component\DependencyInjection\Extension\Extension;
 use SymfonyBundles\RedisBundle\DependencyInjection\RedisExtension;
 
 class RedisExtensionTest extends TestCase

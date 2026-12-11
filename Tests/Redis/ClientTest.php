@@ -24,8 +24,8 @@ class ClientTest extends TestCase
         $client->remove('mykey');
 
         $this->assertSame(0, $client->count('mykey'));
-        $this->assertSame(1, $client->push('mykey', 'foo'));
-        $this->assertSame(3, $client->push('mykey', 'bar', 'baz'));
+        $this->assertSame(1, $client->append('mykey', 'foo'));
+        $this->assertSame(3, $client->append('mykey', 'bar', 'baz'));
         $this->assertSame(3, $client->count('mykey'));
     }
 
@@ -36,7 +36,7 @@ class ClientTest extends TestCase
         $client->remove('mykey');
 
         $this->assertSame(0, $client->count('mykey'));
-        $this->assertSame(3, $client->push('mykey', 'foo', 'bar', 'baz'));
+        $this->assertSame(3, $client->append('mykey', 'foo', 'bar', 'baz'));
         $this->assertSame('foo', $client->pop('mykey'));
         $this->assertSame('bar', $client->pop('mykey'));
         $this->assertSame('baz', $client->pop('mykey'));

@@ -25,7 +25,7 @@ interface ClientInterface extends \Predis\ClientInterface
      *
      * @see ClientInterface::rpush()
      */
-    public function push(string $key, ...$values): int;
+    public function append(string $key, ...$values): int;
 
     /**
      * Returns the length of the list stored at key.
